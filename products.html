@@ -888,6 +888,12 @@
     /* FAQ and checklist: more breathing room per item */
     .faq-item { padding: 1.5rem 1.25rem; }
     .checklist-step { padding: 1.5rem 0; }
+
+    /* Reserve right margin so content clears the fixed jump buttons (50px wide, 20px from edge = 70px zone) */
+    .wrap { padding-right: 56px; }
+
+    /* Stronger floating shadow so jump buttons read as clearly above-page */
+    .jump-btn { box-shadow: 0 8px 28px var(--shadow), 0 2px 10px var(--shadow), 0 0 0 1px var(--divider); }
   }
 
   @media (prefers-reduced-motion: reduce) {
