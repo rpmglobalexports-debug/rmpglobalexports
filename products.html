@@ -896,6 +896,120 @@
     .jump-btn { box-shadow: 0 8px 28px var(--shadow), 0 2px 10px var(--shadow), 0 0 0 1px var(--divider); }
   }
 
+  /* ===== CAROUSEL DOTS ===== */
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    min-height: 8px;
+  }
+  .cdot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--divider);
+    transition: background 0.2s, transform 0.2s;
+    flex-shrink: 0;
+  }
+  .cdot.cdot-on {
+    background: var(--accent);
+    transform: scale(1.25);
+  }
+  @media (min-width: 501px) {
+    .carousel-dots { display: none; }
+  }
+
+  /* ===== CARD EXPAND/COLLAPSE ===== */
+  .card-details > summary.card-details-toggle {
+    list-style: none;
+    cursor: pointer;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 0.6rem;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-details > summary.card-details-toggle::after {
+    content: "▾";
+    font-size: 0.85em;
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  details[open] > summary.card-details-toggle::after {
+    transform: rotate(-180deg);
+  }
+  .card-details > summary.card-details-toggle::-webkit-details-marker { display: none; }
+  @media (min-width: 501px) {
+    details.card-details { display: contents; }
+    details.card-details > summary.card-details-toggle { display: none; }
+  }
+
+  /* CERT STATUS BADGE */
+  .cert-status {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #2a7a4b;
+    background: rgba(42, 122, 75, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    margin-top: 0.2rem;
+    width: fit-content;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .cert-status { color: #5bbd7a; background: rgba(91, 189, 122, 0.12); }
+  }
+  :root[data-theme="dark"] .cert-status { color: #5bbd7a; background: rgba(91, 189, 122, 0.12); }
+
+  /* BLOG CARD INNER LINK */
+  .blog-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .blog-card-link:hover .blog-title { color: var(--accent-deep); }
+
+  /* ===== MOBILE CAROUSELS ≤500px ===== */
+  @media (max-width: 500px) {
+    .carousel-mobile {
+      display: flex !important;
+      overflow-x: auto;
+      overflow-y: visible;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 0.75rem;
+      padding-bottom: 0.5rem;
+      margin-top: 1.75rem !important;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      max-width: none !important;
+      margin-left: 0 !important;
+      margin-right: -56px !important;
+      padding-right: 20px;
+    }
+    .carousel-mobile::-webkit-scrollbar { display: none; }
+    .carousel-mobile > * {
+      scroll-snap-align: start;
+      flex: 0 0 82%;
+      min-width: 0;
+    }
+    .carousel-mobile.why-grid > .why-item {
+      background: var(--bg-card);
+      border: 1.5px solid var(--divider);
+      border-radius: 20px;
+      padding: 1.5rem 1.25rem;
+      flex-direction: row;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
@@ -960,47 +1074,57 @@
   <h2 class="section-title">Three products.<br><span class="accent">Documented end-to-end.</span></h2>
   <p class="section-lead">Psyllium husk, ashwagandha, and chia seeds — verified before they ship.</p>
 
-  <div class="products-grid">
+  <div class="products-grid carousel-mobile">
 
     <article class="product-card">
       <h3 class="product-label">Psyllium Husk<span class="tag">lead</span></h3>
       <div class="product-grades">Food Grade · Pharma Grade</div>
       <p class="product-desc">Food-grade and pharma-grade psyllium husk with ≥45 ml/g swelling index, sourced from Gujarat's isabgol belt.</p>
-      <ul class="product-specs">
-        <li><span class="k">purity</span> ≥99%</li>
-        <li><span class="k">swell index</span> ≥45 ml/g</li>
-        <li><span class="k">grades</span> Food grade (95%), pharma grade (98–99%)</li>
-        <li><span class="k">hsn</span> 12119032</li>
-        <li><span class="k">moq</span> 500 kg trial · 1 MT standard</li>
-        <li><span class="k">lab report</span> NABL-accredited, on request</li>
-      </ul>
+      <details class="card-details">
+        <summary class="card-details-toggle">Full specs</summary>
+        <ul class="product-specs">
+          <li><span class="k">purity</span> ≥99%</li>
+          <li><span class="k">swell index</span> ≥45 ml/g</li>
+          <li><span class="k">grades</span> Food grade (95%), pharma grade (98–99%)</li>
+          <li><span class="k">hsn</span> 12119032</li>
+          <li><span class="k">moq</span> 500 kg trial · 1 MT standard</li>
+          <li><span class="k">lab report</span> NABL-accredited, on request</li>
+        </ul>
+      </details>
     </article>
 
     <article class="product-card">
       <h3 class="product-label">Ashwagandha</h3>
       <div class="product-grades">Whole Root · Powder on Request</div>
       <p class="product-desc">Withania somnifera whole root (dried), used in adaptogen, sleep, stress, and sports nutrition formulations. Powder available on request.</p>
-      <ul class="product-specs">
-        <li><span class="k">form</span> Whole root (dried) — powder on request</li>
-        <li><span class="k">hsn</span> 12119099 (indicative — confirm with CHA)</li>
-        <li><span class="k">lab report</span> CoA from NABL-accredited lab available</li>
-        <li><span class="k">moq</span> Enquire — trial quantities available</li>
-      </ul>
+      <details class="card-details">
+        <summary class="card-details-toggle">Full specs</summary>
+        <ul class="product-specs">
+          <li><span class="k">form</span> Whole root (dried) — powder on request</li>
+          <li><span class="k">hsn</span> 12119099 (indicative — confirm with CHA)</li>
+          <li><span class="k">lab report</span> CoA from NABL-accredited lab available</li>
+          <li><span class="k">moq</span> Enquire — trial quantities available</li>
+        </ul>
+      </details>
     </article>
 
     <article class="product-card">
       <h3 class="product-label">Chia Seeds</h3>
       <div class="product-grades">Black · White · Confirm at Enquiry</div>
       <p class="product-desc">Salvia hispanica whole seeds for functional food, dietary supplements, and consumer packaged goods.</p>
-      <ul class="product-specs">
-        <li><span class="k">form</span> Whole seeds — black / white</li>
-        <li><span class="k">hsn</span> 12079990 (indicative — confirm with CHA)</li>
-        <li><span class="k">lab report</span> CoA from NABL-accredited lab available</li>
-        <li><span class="k">moq</span> Enquire — trial quantities available</li>
-      </ul>
+      <details class="card-details">
+        <summary class="card-details-toggle">Full specs</summary>
+        <ul class="product-specs">
+          <li><span class="k">form</span> Whole seeds — black / white</li>
+          <li><span class="k">hsn</span> 12079990 (indicative — confirm with CHA)</li>
+          <li><span class="k">lab report</span> CoA from NABL-accredited lab available</li>
+          <li><span class="k">moq</span> Enquire — trial quantities available</li>
+        </ul>
+      </details>
     </article>
 
   </div>
+  <div class="carousel-dots" aria-hidden="true"></div>
 </section>
 
 <!-- CERTIFICATIONS -->
@@ -1010,38 +1134,63 @@
     <h2 class="section-title">Our registrations.<br><span class="accent">Your due diligence, simplified.</span></h2>
     <p class="section-lead">All active registrations available for verification by buyers on request.</p>
 
-    <div class="cert-grid">
+    <div class="cert-grid carousel-mobile">
       <div class="cert-card">
         <p class="cert-name">IEC</p>
-        <p class="cert-title">Import Export Code</p>
-        <p class="cert-meta">Active · issued by DGFT, Ministry of Commerce</p>
+        <span class="cert-status">Active</span>
+        <details class="card-details">
+          <summary class="card-details-toggle">Details</summary>
+          <p class="cert-title">Import Export Code</p>
+          <p class="cert-meta">Active · issued by DGFT, Ministry of Commerce</p>
+        </details>
       </div>
       <div class="cert-card">
         <p class="cert-name">GST</p>
-        <p class="cert-title">GST Registration</p>
-        <p class="cert-meta">Active · GST-compliant business entity</p>
+        <span class="cert-status">Active</span>
+        <details class="card-details">
+          <summary class="card-details-toggle">Details</summary>
+          <p class="cert-title">GST Registration</p>
+          <p class="cert-meta">Active · GST-compliant business entity</p>
+        </details>
       </div>
       <div class="cert-card">
         <p class="cert-name">MSME</p>
-        <p class="cert-title">MSME / Udyam Registration</p>
-        <p class="cert-meta">Active · Ministry of Micro, Small &amp; Medium Enterprises</p>
+        <span class="cert-status">Active</span>
+        <details class="card-details">
+          <summary class="card-details-toggle">Details</summary>
+          <p class="cert-title">MSME / Udyam Registration</p>
+          <p class="cert-meta">Active · Ministry of Micro, Small &amp; Medium Enterprises</p>
+        </details>
       </div>
       <div class="cert-card">
         <p class="cert-name">FSSAI</p>
-        <p class="cert-title">FSSAI Central Licence</p>
-        <p class="cert-meta">Active · food trader / exporter category</p>
+        <span class="cert-status">Active</span>
+        <details class="card-details">
+          <summary class="card-details-toggle">Details</summary>
+          <p class="cert-title">FSSAI Central Licence</p>
+          <p class="cert-meta">Active · food trader / exporter category</p>
+        </details>
       </div>
       <div class="cert-card">
         <p class="cert-name">APEDA</p>
-        <p class="cert-title">APEDA Registration</p>
-        <p class="cert-meta">Psyllium husk · ashwagandha · chia seeds · herbal &amp; medicinal plants panel</p>
+        <span class="cert-status">Active</span>
+        <details class="card-details">
+          <summary class="card-details-toggle">Details</summary>
+          <p class="cert-title">APEDA Registration</p>
+          <p class="cert-meta">Psyllium husk · ashwagandha · chia seeds · herbal &amp; medicinal plants panel</p>
+        </details>
       </div>
       <div class="cert-card">
         <p class="cert-name">Spec Sheets</p>
-        <p class="cert-title">Product Spec Sheets</p>
-        <p class="cert-meta">Available for all three products on request</p>
+        <span class="cert-status">Available</span>
+        <details class="card-details">
+          <summary class="card-details-toggle">Details</summary>
+          <p class="cert-title">Product Spec Sheets</p>
+          <p class="cert-meta">Available for all three products on request</p>
+        </details>
       </div>
     </div>
+    <div class="carousel-dots" aria-hidden="true"></div>
 
     <p class="cert-note">Need to verify our credentials before placing an enquiry? Write to us directly — we'll share everything you need.</p>
   </div>
@@ -1053,12 +1202,15 @@
   <h2 class="section-title">We don't ask you to<br><span class="accent">take our word for anything.</span></h2>
   <p class="section-lead">Every claim we make comes with documentation a third party can verify.</p>
 
-  <div class="why-grid">
+  <div class="why-grid carousel-mobile">
     <div class="why-item">
       <div class="why-num">01</div>
       <div class="why-body">
         <h3>Third-Party CoA on Every Lot</h3>
-        <p>Not in-house claims. Every shipment comes with a certificate of analysis from an independent, NABL-accredited laboratory — a document your QA team can actually rely on.</p>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p>Not in-house claims. Every shipment comes with a certificate of analysis from an independent, NABL-accredited laboratory — a document your QA team can actually rely on.</p>
+        </details>
       </div>
     </div>
 
@@ -1066,7 +1218,10 @@
       <div class="why-num">02</div>
       <div class="why-body">
         <h3>Lot Photos Before Dispatch</h3>
-        <p>You see your specific lot before it leaves the warehouse. Photos and video of packed bags sent to your WhatsApp before dispatch — no surprises at the destination port.</p>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p>You see your specific lot before it leaves the warehouse. Photos and video of packed bags sent to your WhatsApp before dispatch — no surprises at the destination port.</p>
+        </details>
       </div>
     </div>
 
@@ -1074,7 +1229,10 @@
       <div class="why-num">03</div>
       <div class="why-body">
         <h3>Founder-Direct Communication</h3>
-        <p>Rudra or Meet responds personally — no sales layer, no account managers. The person you're talking to can actually make the call.</p>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p>Rudra or Meet responds personally — no sales layer, no account managers. The person you're talking to can actually make the call.</p>
+        </details>
       </div>
     </div>
 
@@ -1082,7 +1240,10 @@
       <div class="why-num">04</div>
       <div class="why-body">
         <h3>Unjha Market Pricing</h3>
-        <p>We source directly from Unjha APMC — Asia's largest seed trading market. Your quotation reflects live spot rates, not estimates inflated by intermediaries.</p>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p>We source directly from Unjha APMC — Asia's largest seed trading market. Your quotation reflects live spot rates, not estimates inflated by intermediaries.</p>
+        </details>
       </div>
     </div>
 
@@ -1090,7 +1251,10 @@
       <div class="why-num">05</div>
       <div class="why-body">
         <h3>500 kg Trial Orders</h3>
-        <p>Prove us on a small order before you scale to a full container. Standard MOQ after that is 1 MT. The trial exists specifically so you don't have to commit to bulk on faith.</p>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p>Prove us on a small order before you scale to a full container. Standard MOQ after that is 1 MT. The trial exists specifically so you don't have to commit to bulk on faith.</p>
+        </details>
       </div>
     </div>
 
@@ -1098,10 +1262,14 @@
       <div class="why-num">06</div>
       <div class="why-body">
         <h3>Response Within 4 Business Hours</h3>
-        <p>Every enquiry, no exceptions. India Standard Time, Monday to Saturday.</p>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p>Every enquiry, no exceptions. India Standard Time, Monday to Saturday.</p>
+        </details>
       </div>
     </div>
   </div>
+  <div class="carousel-dots" aria-hidden="true"></div>
 </section>
 
 <!-- HOW IT WORKS -->
@@ -1304,49 +1472,80 @@
     <h2 class="section-title">Things we've<br><span class="accent">written down.</span></h2>
     <p class="section-lead">Notes and guides from six months of running this. What we figured out so you don't have to.</p>
 
-    <div class="blog-grid">
-      <a class="blog-card" href="/blogs/psyllium/psyllium-husk-merchant-exporter-india.html">
-        <p class="blog-cat">Merchant Exporter</p>
-        <h3 class="blog-title">What a Merchant Exporter Actually Is, and Why You Probably Want One</h3>
-        <p class="blog-snippet">The difference between a merchant exporter and a manufacturer, and why buyers in Canada and the US often prefer the former.</p>
-        <span class="blog-read">Read →</span>
-      </a>
+    <div class="blog-grid carousel-mobile">
+      <div class="blog-card">
+        <a href="/blogs/psyllium/psyllium-husk-merchant-exporter-india.html" class="blog-card-link">
+          <p class="blog-cat">Merchant Exporter</p>
+          <h3 class="blog-title">What a Merchant Exporter Actually Is, and Why You Probably Want One</h3>
+        </a>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p class="blog-snippet">The difference between a merchant exporter and a manufacturer, and why buyers in Canada and the US often prefer the former.</p>
+        </details>
+        <a class="blog-read" href="/blogs/psyllium/psyllium-husk-merchant-exporter-india.html">Read →</a>
+      </div>
 
-      <a class="blog-card" href="/blogs/psyllium/psyllium-husk-coa-checklist.html">
-        <p class="blog-cat">Compliance</p>
-        <h3 class="blog-title">Psyllium Husk CoA: What to Actually Check Before You Sign the PO</h3>
-        <p class="blog-snippet">Lead levels, swell volume, purity, pesticide residue. The five numbers that matter and the three that don't.</p>
-        <span class="blog-read">Read →</span>
-      </a>
+      <div class="blog-card">
+        <a href="/blogs/psyllium/psyllium-husk-coa-checklist.html" class="blog-card-link">
+          <p class="blog-cat">Compliance</p>
+          <h3 class="blog-title">Psyllium Husk CoA: What to Actually Check Before You Sign the PO</h3>
+        </a>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p class="blog-snippet">Lead levels, swell volume, purity, pesticide residue. The five numbers that matter and the three that don't.</p>
+        </details>
+        <a class="blog-read" href="/blogs/psyllium/psyllium-husk-coa-checklist.html">Read →</a>
+      </div>
 
-      <a class="blog-card" href="/blogs/psyllium/psyllium-husk-hs-code-guide.html">
-        <p class="blog-cat">Customs</p>
-        <h3 class="blog-title">Psyllium Husk HS Code Guide: 12119099 vs 13023900</h3>
-        <p class="blog-snippet">Why the same product sometimes clears under one HS code and sometimes another, and what it means for your import paperwork.</p>
-        <span class="blog-read">Read →</span>
-      </a>
+      <div class="blog-card">
+        <a href="/blogs/psyllium/psyllium-husk-hs-code-guide.html" class="blog-card-link">
+          <p class="blog-cat">Customs</p>
+          <h3 class="blog-title">Psyllium Husk HS Code Guide: 12119099 vs 13023900</h3>
+        </a>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p class="blog-snippet">Why the same product sometimes clears under one HS code and sometimes another, and what it means for your import paperwork.</p>
+        </details>
+        <a class="blog-read" href="/blogs/psyllium/psyllium-husk-hs-code-guide.html">Read →</a>
+      </div>
 
-      <a class="blog-card" href="/blogs/psyllium/private-label-isabgol-contract-manufacturing.html">
-        <p class="blog-cat">Private Label</p>
-        <h3 class="blog-title">Private Label Psyllium: When It's Smart, When It's a Trap</h3>
-        <p class="blog-snippet">Most private-label pitches die at qualification. Here's how to sort the ones worth running from the ones that won't.</p>
-        <span class="blog-read">Read →</span>
-      </a>
+      <div class="blog-card">
+        <a href="/blogs/psyllium/private-label-isabgol-contract-manufacturing.html" class="blog-card-link">
+          <p class="blog-cat">Private Label</p>
+          <h3 class="blog-title">Private Label Psyllium: When It's Smart, When It's a Trap</h3>
+        </a>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p class="blog-snippet">Most private-label pitches die at qualification. Here's how to sort the ones worth running from the ones that won't.</p>
+        </details>
+        <a class="blog-read" href="/blogs/psyllium/private-label-isabgol-contract-manufacturing.html">Read →</a>
+      </div>
 
-      <a class="blog-card" href="/blogs/psyllium/psyllium-husk-distributor-guide.html">
-        <p class="blog-cat">Buyers Guide</p>
-        <h3 class="blog-title">Buying Psyllium from India: Distributor, Wholesaler, or Direct</h3>
-        <p class="blog-snippet">Three ways to source Indian psyllium, what each costs, and where the hidden fees sit in each route.</p>
-        <span class="blog-read">Read →</span>
-      </a>
+      <div class="blog-card">
+        <a href="/blogs/psyllium/psyllium-husk-distributor-guide.html" class="blog-card-link">
+          <p class="blog-cat">Buyers Guide</p>
+          <h3 class="blog-title">Buying Psyllium from India: Distributor, Wholesaler, or Direct</h3>
+        </a>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p class="blog-snippet">Three ways to source Indian psyllium, what each costs, and where the hidden fees sit in each route.</p>
+        </details>
+        <a class="blog-read" href="/blogs/psyllium/psyllium-husk-distributor-guide.html">Read →</a>
+      </div>
 
-      <a class="blog-card" href="/blogs/psyllium/isabgol-manufacturer-exporter-india.html">
-        <p class="blog-cat">Sourcing</p>
-        <h3 class="blog-title">Isabgol in India: Who the Real Processors Are, and How They Differ</h3>
-        <p class="blog-snippet">Unjha runs 90% of the world's psyllium through one APMC yard. Not every processor there is the same. A walkthrough.</p>
-        <span class="blog-read">Read →</span>
-      </a>
+      <div class="blog-card">
+        <a href="/blogs/psyllium/isabgol-manufacturer-exporter-india.html" class="blog-card-link">
+          <p class="blog-cat">Sourcing</p>
+          <h3 class="blog-title">Isabgol in India: Who the Real Processors Are, and How They Differ</h3>
+        </a>
+        <details class="card-details">
+          <summary class="card-details-toggle">More</summary>
+          <p class="blog-snippet">Unjha runs 90% of the world's psyllium through one APMC yard. Not every processor there is the same. A walkthrough.</p>
+        </details>
+        <a class="blog-read" href="/blogs/psyllium/isabgol-manufacturer-exporter-india.html">Read →</a>
+      </div>
     </div>
+    <div class="carousel-dots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -1374,3 +1573,36 @@
   <div class="tagline">From Unjha, Gujarat &mdash; to the World</div>
   <div class="sub">nabl labs &middot; fssai central licence &middot; apeda &middot; iec registered</div>
 </footer>
+
+<script>
+(function() {
+  if (window.innerWidth > 500) {
+    document.querySelectorAll('details.card-details').forEach(function(d) {
+      d.setAttribute('open', '');
+    });
+    return;
+  }
+  document.querySelectorAll('.carousel-mobile').forEach(function(track) {
+    var dotsEl = track.nextElementSibling;
+    if (!dotsEl || !dotsEl.classList.contains('carousel-dots')) return;
+    var cards = Array.from(track.children);
+    var n = cards.length;
+    dotsEl.innerHTML = '';
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('span');
+      d.className = 'cdot' + (i === 0 ? ' cdot-on' : '');
+      dotsEl.appendChild(d);
+    }
+    track.addEventListener('scroll', function() {
+      var active = 0, min = Infinity;
+      cards.forEach(function(card, i) {
+        var dist = Math.abs(card.offsetLeft - track.scrollLeft);
+        if (dist < min) { min = dist; active = i; }
+      });
+      Array.from(dotsEl.querySelectorAll('.cdot')).forEach(function(d, i) {
+        d.classList.toggle('cdot-on', i === active);
+      });
+    }, { passive: true });
+  });
+})();
+</script>
