@@ -4,7 +4,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -850,6 +850,41 @@
     max-width: 640px;
     margin: 0;
     line-height: 1.6;
+  }
+
+  /* ===== MOBILE DENSITY PASS ≤500px ===== */
+  @media (max-width: 500px) {
+    /* More vertical breathing room between sections */
+    .section { padding-block: 3.5rem 3rem; }
+    .cert-band,
+    .blog-band,
+    .founder-band { padding-block: 3.5rem 3rem; }
+
+    /* Hero headline: heavier weight for visual punch at small size */
+    .hero .section-title { font-weight: 800; }
+
+    /* Product cards: looser internal padding, more space between spec rows */
+    .product-card { padding: 2.25rem 1.75rem; gap: 1rem; }
+    .product-specs { gap: 0.65rem; }
+    .product-specs .k { min-width: 90px; }
+
+    /* Pain and cert cards */
+    .pain-card { padding: 2rem 1.75rem; }
+    .cert-card { padding: 1.4rem 1.5rem; }
+
+    /* CTA buttons: near-full-width, 54px tap height */
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .btn {
+      justify-content: center;
+      padding: 1.05rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      min-height: 54px;
+    }
+
+    /* FAQ and checklist: more breathing room per item */
+    .faq-item { padding: 1.5rem 1.25rem; }
+    .checklist-step { padding: 1.5rem 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
