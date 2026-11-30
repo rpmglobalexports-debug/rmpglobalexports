@@ -11,6 +11,13 @@
 
   <!-- Core pages -->
   <url>
+    <loc>https://rpmglobalexports.com/home.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
     <loc>https://rpmglobalexports.com/contact.html</loc>
     <lastmod>2026-08-14</lastmod>
     <changefreq>yearly</changefreq>
