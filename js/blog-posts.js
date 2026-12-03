@@ -35,6 +35,14 @@
 
     // ── PSYLLIUM ────────────────────────────────────────────────────────────
     {
+      date: '2026-12-03',
+      category: 'psyllium',
+      tag: 'Quality & Compliance',
+      tagClass: 'tag-psyllium',
+      title: 'Why Low-Lead Psyllium Husk Powder Is Hard to Source from India',
+      url: '/blogs/psyllium/why-low-lead-psyllium-husk-is-hard-to-source.html'
+    },
+    {
       date: '2026-11-18',
       category: 'psyllium',
       tag: 'Market & Research',
