@@ -1,0 +1,54 @@
+name: Notify IndexNow (Bing/Yandex) on publish
+
+# Runs automatically whenever a page changes on main (new blog post, a
+# fixed redirect, an edited page) and pushes the full sitemap URL list to
+# IndexNow, so Bing and Yandex pick up changes fast instead of waiting for
+# their own crawl schedule. No secrets needed: the IndexNow key is public
+# by design (it's verified via the key file already published at the site
+# root), so this just needs to run after every relevant push.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "sitemap.xml"
+  workflow_dispatch: {}
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract URLs from sitemap.xml and submit to IndexNow
+        run: |
+          set -euo pipefail
+          HOST="rpmglobalexports.com"
+          KEY="2767a5c7033e5840d35aafcc084040ae"
+          KEY_LOCATION="https://${HOST}/${KEY}.txt"
+
+          # Pull every <loc> URL out of sitemap.xml
+          urls=$(grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's#</?loc>##g')
+
+          # Build the JSON body: {"host":..., "key":..., "keyLocation":..., "urlList":[...]}
+          url_json=$(printf '%s\n' "$urls" | jq -R . | jq -s .)
+          payload=$(jq -n --arg host "$HOST" --arg key "$KEY" --arg keyLocation "$KEY_LOCATION" --argjson urlList "$url_json" \
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: $urlList}')
+
+          echo "Submitting $(printf '%s\n' "$urls" | wc -l) URLs to IndexNow..."
+
+          http_code=$(curl -s -o /tmp/indexnow_response.txt -w "%{http_code}" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data "$payload")
+
+          echo "IndexNow responded with HTTP $http_code"
+          cat /tmp/indexnow_response.txt || true
+
+          # IndexNow returns 200 (processed) or 202 (accepted) on success
+          if [ "$http_code" != "200" ] && [ "$http_code" != "202" ]; then
+            echo "::error::IndexNow submission failed with HTTP $http_code"
+            exit 1
+          fi
