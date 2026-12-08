@@ -35,6 +35,22 @@
 
     // ── PSYLLIUM ────────────────────────────────────────────────────────────
     {
+      date: '2026-12-08',
+      category: 'psyllium',
+      tag: 'Quality & Compliance',
+      tagClass: 'tag-psyllium',
+      title: 'How to Read a Pesticide Residue Report for Psyllium Husk',
+      url: '/blogs/psyllium/how-to-read-psyllium-pesticide-residue-report.html'
+    },
+    {
+      date: '2026-12-08',
+      category: 'psyllium',
+      tag: 'For Buyers',
+      tagClass: 'tag-psyllium',
+      title: 'What Is Inside a CIF Psyllium Husk Quote: A Landed-Cost Breakdown',
+      url: '/blogs/psyllium/psyllium-husk-cif-quote-breakdown.html'
+    },
+    {
       date: '2026-12-03',
       category: 'psyllium',
       tag: 'Quality & Compliance',
