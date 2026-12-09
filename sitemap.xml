@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 
   <!-- Homepage -->
   <url>
@@ -254,9 +254,19 @@
 
   <url>
     <loc>https://rpmglobalexports.com/see-the-market.html</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.55</priority>
+    <video:video>
+      <video:thumbnail_loc>https://rpmglobalexports.com/images/market-poster.jpg</video:thumbnail_loc>
+      <video:title>Walking Unjha APMC — Where We Source Psyllium Husk</video:title>
+      <video:description>First-person POV footage filmed inside Unjha APMC, Gujarat, India — Asia's largest seed trading market and the source market RPM Global Exports buys psyllium husk from for export.</video:description>
+      <video:content_loc>https://rpmglobalexports.com/videos/unjha-market-walk.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-11-26T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
   </url>
 
   <url>

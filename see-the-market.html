@@ -32,6 +32,35 @@
   <meta name="twitter:description" content="First-person POV footage from Asia's largest seed trading market — where every order starts." />
   <meta name="twitter:image" content="https://rpmglobalexports.com/images/market-poster.jpg" />
 
+  <!-- VideoObject structured data — required for Google Video indexing.
+       Open Graph tags above are read for social-share previews only;
+       this is the separate signal Google's video crawler actually indexes on. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Walking Unjha APMC — Where We Source Psyllium Husk",
+    "description": "First-person POV footage filmed inside Unjha APMC, Gujarat, India — Asia's largest seed trading market and the source market RPM Global Exports buys psyllium husk from for export.",
+    "thumbnailUrl": [
+      "https://rpmglobalexports.com/images/market-poster.jpg"
+    ],
+    "uploadDate": "2026-11-26T00:00:00+05:30",
+    "duration": "PT12S",
+    "contentUrl": "https://rpmglobalexports.com/videos/unjha-market-walk.mp4",
+    "embedUrl": "https://rpmglobalexports.com/see-the-market.html",
+    "width": 634,
+    "height": 848,
+    "publisher": {
+      "@type": "Organization",
+      "name": "RPM Global Exports",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://rpmglobalexports.com/images/logo.png"
+      }
+    }
+  }
+  </script>
+
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -251,6 +280,29 @@
       50% { transform: translateY(5px); }
     }
 
+    /* ── ABOUT SECTION — text content so Google reads this page as
+       "about" the video, not a video sitting on an unrelated page ── */
+    .mk-about {
+      background: var(--mk-ground);
+      padding: 3.5rem 1.5rem 0;
+      max-width: 42rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .mk-about h1 {
+      font-family: var(--mk-font-display);
+      font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+      font-weight: 600;
+      color: var(--mk-text);
+      line-height: 1.3;
+      margin-bottom: 0.9rem;
+    }
+    .mk-about p {
+      font-size: 0.9rem;
+      color: var(--mk-text-dim);
+      line-height: 1.75;
+    }
+
     /* ── CTA SECTION ─────────────────────────────── */
     .mk-cta {
       background: var(--mk-ground-mid);
@@ -439,6 +491,12 @@
       </svg>
     </button>
 
+  </section>
+
+  <!-- ── ABOUT SECTION — makes clear the video is this page's subject ── -->
+  <section class="mk-about" aria-label="About this video">
+    <h1>Walking Unjha APMC — where we source psyllium husk</h1>
+    <p>This is unedited, first-person footage filmed inside Unjha APMC in Gujarat — Asia's largest seed trading market, and the market RPM Global Exports buys from before every export shipment. No stock photography, no studio set — this is what the supply chain actually looks like before it becomes a container.</p>
   </section>
 
   <!-- ── CTA SECTION ── -->
