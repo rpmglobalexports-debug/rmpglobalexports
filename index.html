@@ -798,24 +798,20 @@
         </div>
       </div>
 
-      <!-- COA EMBED — PLACEHOLDER
-           When the real CoA PDF is ready, replace the placeholder div with:
-           <iframe src="/documents/coa-[product-slug].pdf"
-                   class="cert-pdf-embed"
-                   title="Certificate of Analysis — [Product], [Lab], [Date]"
-                   loading="lazy"></iframe>
-           Then update the three meta fields below (product / lab / date).
-           No lot number or batch reference — this is a general trust-signal document. -->
+      <!-- CoA sample downloads. These are real reports with the supplier's lot number
+           and verification QR codes redacted — no lot number or batch reference should
+           ever appear in this block's text, filenames, or aria-labels; it's a general
+           trust-signal document, not a lot-specific one. -->
       <div class="coa-embed-block">
         <div class="coa-embed-header">
           <div>
             <p class="trust-cert-label">Certificate of Analysis</p>
-            <p class="coa-embed-meta">Psyllium Husk Powder (95%) &middot; Lot NNI/26-27/088 &middot; Eureka Analytical Services &middot; 7–11 August 2026</p>
+            <p class="coa-embed-meta">Psyllium Husk Powder (95%) &middot; Eureka Analytical Services &middot; 7–11 August 2026</p>
           </div>
           <a href="/certifications.html" class="btn-outline-dark coa-dl-btn">View All Certifications</a>
         </div>
         <div class="coa-reports-grid">
-          <a href="/documents/coa-lot-NNI-26-27-088-heavy-metals.pdf" class="coa-report-card" target="_blank" rel="noopener" aria-label="Download Heavy Metals CoA — Lot NNI/26-27/088">
+          <a href="/documents/coa-sample-heavy-metals-panel.pdf" class="coa-report-card" target="_blank" rel="noopener" aria-label="Download Heavy Metals CoA sample report">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <div class="coa-report-info">
               <span class="coa-report-name">Heavy Metals</span>
@@ -823,7 +819,7 @@
               <span class="coa-report-dl">Download PDF ↓</span>
             </div>
           </a>
-          <a href="/documents/coa-lot-NNI-26-27-088-purity-physical.pdf" class="coa-report-card" target="_blank" rel="noopener" aria-label="Download Purity &amp; Physical CoA — Lot NNI/26-27/088">
+          <a href="/documents/coa-sample-purity-physical-panel.pdf" class="coa-report-card" target="_blank" rel="noopener" aria-label="Download Purity &amp; Physical CoA sample report">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <div class="coa-report-info">
               <span class="coa-report-name">Purity &amp; Physical</span>
@@ -831,7 +827,7 @@
               <span class="coa-report-dl">Download PDF ↓</span>
             </div>
           </a>
-          <a href="/documents/coa-lot-NNI-26-27-088-microbial.pdf" class="coa-report-card" target="_blank" rel="noopener" aria-label="Download Microbial CoA — Lot NNI/26-27/088">
+          <a href="/documents/coa-sample-microbial-panel.pdf" class="coa-report-card" target="_blank" rel="noopener" aria-label="Download Microbial CoA sample report">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <div class="coa-report-info">
               <span class="coa-report-name">Microbial</span>
