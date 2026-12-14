@@ -157,14 +157,6 @@
       url: '/blogs/psyllium/psyllium-husk-benefits-how-to-take.html'
     },
     {
-      date: '2026-08-27',
-      category: 'psyllium',
-      tag: 'Sourcing',
-      tagClass: 'tag-psyllium',
-      title: 'Is a Merchant Exporter Still Needed in 2026?',
-      url: '/blogs/psyllium/is-merchant-exporter-still-needed-2026.html'
-    },
-    {
       date: '2026-08-26',
       category: 'psyllium',
       tag: 'Psyllium',
@@ -243,14 +235,6 @@
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk CoA Checklist: 10 Things to Verify Before Your Shipment Leaves India',
       url: '/blogs/psyllium/psyllium-husk-coa-checklist.html'
-    },
-    {
-      date: '2026-06-28',
-      category: 'psyllium',
-      tag: 'Psyllium',
-      tagClass: 'tag-psyllium',
-      title: 'Bulk Ispaghula Husk for Export from India',
-      url: '/blogs/psyllium/bulk-ispaghula-husk-for-export.html'
     },
     {
       date: '2026-06-28',
