@@ -33,6 +33,16 @@
 
   var RPM_BLOG_POSTS = [
 
+    // ── TRADE ───────────────────────────────────────────────────────────────
+    {
+      date: '2026-12-14',
+      category: 'trade',
+      tag: 'Trade Policy',
+      tagClass: 'tag-trade',
+      title: 'India-Canada CEPA: What It Means for Psyllium Husk Buyers',
+      url: '/blogs/trade-guides/india-canada-cepa-psyllium-exporters.html'
+    },
+
     // ── PSYLLIUM ────────────────────────────────────────────────────────────
     {
       date: '2026-12-08',
