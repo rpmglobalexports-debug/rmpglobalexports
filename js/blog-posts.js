@@ -263,6 +263,30 @@
 
     // ── IMPORT GUIDES ───────────────────────────────────────────────────────
     {
+      date: '2026-12-14',
+      category: 'import',
+      tag: 'Import Guide',
+      tagClass: 'tag-import',
+      title: 'How to Import Psyllium Husk from India to the UAE',
+      url: '/blogs/import-guides/uae-import-guide.html'
+    },
+    {
+      date: '2026-12-14',
+      category: 'import',
+      tag: 'Import Guide',
+      tagClass: 'tag-import',
+      title: 'How to Import Psyllium Husk from India to Vietnam',
+      url: '/blogs/import-guides/vietnam-import-guide.html'
+    },
+    {
+      date: '2026-12-14',
+      category: 'import',
+      tag: 'Import Guide',
+      tagClass: 'tag-import',
+      title: 'How to Import Psyllium Husk from India to Japan',
+      url: '/blogs/import-guides/japan-import-guide.html'
+    },
+    {
       date: '2026-09-15',
       category: 'import',
       tag: 'Import Guide',
