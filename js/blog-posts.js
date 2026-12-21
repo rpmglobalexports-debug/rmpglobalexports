@@ -94,6 +94,16 @@
 
     // ── PSYLLIUM ────────────────────────────────────────────────────────────
     {
+      date: '2026-12-21',
+      category: 'psyllium',
+      cluster: 'quality-spec',
+      tag: 'For Buyers',
+      tagClass: 'tag-psyllium',
+      title: 'What Is Psyllium Husk? Where It Comes From, How It\u2019s Graded, and Why It Matters to Buyers',
+      excerpt: 'What psyllium husk actually is, where it comes from, how whole husk differs from powder, and how purity grades and mesh sizes work \u2014 a plain-English starting point for first-time importers and buyers.',
+      url: '/blogs/psyllium/what-is-psyllium-husk.html'
+    },
+    {
       date: '2026-12-08',
       category: 'psyllium',
       cluster: 'quality-spec',
