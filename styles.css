@@ -1,6 +1,11 @@
 /* ============================================================
    RPM GLOBAL EXPORTS — MASTER STYLESHEET
    ============================================================ */
+/* CACHING: GitHub Pages serves this file with a 10-minute browser cache
+   (max-age=600). Every page links to it as styles.css?v=2 - bump that
+   number on every page (same find/replace across all files) whenever
+   you change this file, so visitors get the update immediately instead
+   of possibly riding out the old cached copy for up to 10 minutes. */
 
 /* --- CSS Variables --- */
 :root {
