@@ -17,14 +17,49 @@
  * FIELDS:
  *   date:     ISO date string   "2026-09-15"   ← drives sort order; must be accurate
  *   category: "psyllium" | "import" | "trade"
+ *   cluster:  (psyllium only) key into PSYLLIUM_CLUSTERS below — groups the
+ *             category into headed sub-sections on blogs/index.html, the way
+ *             a topic-cluster blog organizes pillar + supporting posts.
  *   tag:      display label on the card, e.g. "Psyllium", "Sourcing", "Import Guide"
  *   tagClass: CSS class for tag colour, e.g. "tag-psyllium", "tag-import"
  *   title:    card headline (plain text — & not &amp;)
  *   url:      root-relative URL  "/blogs/psyllium/my-new-post.html"
+ *
+ * Only "psyllium" is split into sub-clusters right now — "import" and
+ * "trade" are still small enough to read fine as one flat grid. If either
+ * grows past ~15-20 posts, give it the same PSYLLIUM_CLUSTERS treatment.
  */
 
 (function () {
   'use strict';
+
+  /* ── PSYLLIUM SUB-CLUSTERS ────────────────────────────────────────────────
+     Order here is the display order on blogs/index.html. Each key must match
+     a `cluster` value used below in RPM_BLOG_POSTS.
+  ── */
+
+  var PSYLLIUM_CLUSTERS = {
+    'buyer-procurement': {
+      title: 'Buyer & Procurement Guides',
+      blurb: 'For buyers comparing quotes, writing specs, and deciding between a merchant exporter and a distributor before placing a trial order.'
+    },
+    'quality-spec': {
+      title: 'Quality & Specification Guides',
+      blurb: 'Lab reports, purity grades, sterilization methods, and CoA checklists — how to verify what\u2019s actually in a lot before it ships.'
+    },
+    'sourcing-supply': {
+      title: 'Sourcing & Supply Guides',
+      blurb: 'How RPM sources psyllium husk \u2014 exporter and supplier relationships, Gujarat\u2019s processing base, and when to place an order against the crop calendar.'
+    },
+    'market-trade-business': {
+      title: 'Market, Trade & Business Guides',
+      blurb: 'Classification, naming, and the bigger picture \u2014 HS codes, the organic supply gap, demand research, and starting a psyllium brand.'
+    },
+    'applications': {
+      title: 'Applications & Uses',
+      blurb: 'Beyond the digestive-health label \u2014 flavouring, dosage, and where psyllium husk shows up outside supplements.'
+    }
+  };
 
   /* ── DATA ─────────────────────────────────────────────────────────────────
      Sorted newest-first within each category for readability, but the
@@ -47,6 +82,7 @@
     {
       date: '2026-12-08',
       category: 'psyllium',
+      cluster: 'quality-spec',
       tag: 'Quality & Compliance',
       tagClass: 'tag-psyllium',
       title: 'How to Read a Pesticide Residue Report for Psyllium Husk',
@@ -55,6 +91,7 @@
     {
       date: '2026-12-08',
       category: 'psyllium',
+      cluster: 'buyer-procurement',
       tag: 'For Buyers',
       tagClass: 'tag-psyllium',
       title: 'What Is Inside a CIF Psyllium Husk Quote: A Landed-Cost Breakdown',
@@ -63,6 +100,7 @@
     {
       date: '2026-12-03',
       category: 'psyllium',
+      cluster: 'quality-spec',
       tag: 'Quality & Compliance',
       tagClass: 'tag-psyllium',
       title: 'Why Low-Lead Psyllium Husk Powder Is Hard to Source from India',
@@ -71,6 +109,7 @@
     {
       date: '2026-11-18',
       category: 'psyllium',
+      cluster: 'market-trade-business',
       tag: 'Market & Research',
       tagClass: 'tag-psyllium',
       title: 'The Fibre Opportunity: What Peer-Reviewed Studies Say About the Next Five Years',
@@ -79,6 +118,7 @@
     {
       date: '2026-11-17',
       category: 'psyllium',
+      cluster: 'buyer-procurement',
       tag: 'For Buyers',
       tagClass: 'tag-psyllium',
       title: 'Four Questions First-Time Psyllium Buyers Ask (and What They Reveal)',
@@ -87,6 +127,7 @@
     {
       date: '2026-11-14',
       category: 'psyllium',
+      cluster: 'buyer-procurement',
       tag: 'Procurement',
       tagClass: 'tag-psyllium',
       title: 'Writing a Psyllium Husk Specification: 5 Places the Spec and the Lot Part Ways',
@@ -95,6 +136,7 @@
     {
       date: '2026-10-16',
       category: 'psyllium',
+      cluster: 'applications',
       tag: 'Applications',
       tagClass: 'tag-psyllium',
       title: 'Flavoured Psyllium Husk: Why Whole Husk Doesn\'t Hold Flavour, and What Brands Use Instead',
@@ -103,6 +145,7 @@
     {
       date: '2026-10-13',
       category: 'psyllium',
+      cluster: 'applications',
       tag: 'Applications',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Beyond Digestive Health: Pet Food, Horses, Erosion Control and Bakery',
@@ -111,6 +154,7 @@
     {
       date: '2026-10-06',
       category: 'psyllium',
+      cluster: 'quality-spec',
       tag: 'Quality',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Purity Grades and Mesh Sizes: 85% to 99% Explained',
@@ -119,6 +163,7 @@
     {
       date: '2026-09-30',
       category: 'psyllium',
+      cluster: 'quality-spec',
       tag: 'Quality',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Sterilization: Steam vs ETO vs Gamma',
@@ -127,6 +172,7 @@
     {
       date: '2026-09-30',
       category: 'psyllium',
+      cluster: 'sourcing-supply',
       tag: 'Market',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Crop Calendar 2026-27: When to Buy Psyllium Husk',
@@ -135,7 +181,8 @@
     {
       date: '2026-09-15',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'market-trade-business',
+      tag: 'Business & Brand',
       tagClass: 'tag-psyllium',
       title: 'How to Start a Psyllium Husk Brand — A Practical Guide',
       url: '/blogs/psyllium/how-to-start-a-psyllium-husk-brand.html'
@@ -143,7 +190,8 @@
     {
       date: '2026-09-10',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'market-trade-business',
+      tag: 'Business & Brand',
       tagClass: 'tag-psyllium',
       title: 'Is a Psyllium Husk Brand a Good Business Idea in 2026?',
       url: '/blogs/psyllium/psyllium-husk-business-idea-guide.html'
@@ -151,7 +199,8 @@
     {
       date: '2026-09-10',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'applications',
+      tag: 'Applications',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Benefits, Dosage & How to Take It Safely',
       url: '/blogs/psyllium/psyllium-husk-benefits-how-to-take.html'
@@ -159,7 +208,8 @@
     {
       date: '2026-08-26',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'market-trade-business',
+      tag: 'Market & Research',
       tagClass: 'tag-psyllium',
       title: 'Why Is There No Organic Psyllium Husk Available Right Now? USA & Canada Buyers Read First',
       url: '/blogs/psyllium/why-no-organic-psyllium-husk.html'
@@ -167,6 +217,7 @@
     {
       date: '2026-08-26',
       category: 'psyllium',
+      cluster: 'sourcing-supply',
       tag: 'Sourcing',
       tagClass: 'tag-psyllium',
       title: 'Why We Work as a Merchant Exporter — And Why That\'s Actually Better for You',
@@ -175,7 +226,8 @@
     {
       date: '2026-08-20',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'sourcing-supply',
+      tag: 'Sourcing',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Exporter from India: Simplifying Quality Procurement and International Shipping',
       url: '/blogs/psyllium/psyllium-husk-merchant-exporter-india.html'
@@ -183,7 +235,8 @@
     {
       date: '2026-08-14',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'buyer-procurement',
+      tag: 'For Buyers',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Distributor vs Direct Indian Exporter: An Honest Comparison',
       url: '/blogs/psyllium/psyllium-husk-distributor-guide.html'
@@ -191,7 +244,8 @@
     {
       date: '2026-08-14',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'buyer-procurement',
+      tag: 'Procurement',
       tagClass: 'tag-psyllium',
       title: 'Private Label Psyllium Husk & Isabgol: What Buyers Need to Know',
       url: '/blogs/psyllium/private-label-isabgol-contract-manufacturing.html'
@@ -199,7 +253,8 @@
     {
       date: '2026-08-14',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'sourcing-supply',
+      tag: 'Sourcing',
       tagClass: 'tag-psyllium',
       title: 'Isabgol Manufacturer & Exporter from India — Gujarat Sourcing Guide',
       url: '/blogs/psyllium/isabgol-manufacturer-exporter-india.html'
@@ -207,7 +262,8 @@
     {
       date: '2026-08-10',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'buyer-procurement',
+      tag: 'For Buyers',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Wholesale & Bulk Buying Guide: Pricing, MOQ, Isabgol Rates',
       url: '/blogs/psyllium/psyllium-husk-wholesale-bulk-guide.html'
@@ -215,7 +271,8 @@
     {
       date: '2026-07-31',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'market-trade-business',
+      tag: 'Trade & Classification',
       tagClass: 'tag-psyllium',
       title: 'Isabgol vs Psyllium Husk — Same Product, Different Names',
       url: '/blogs/psyllium/isabgol-vs-psyllium-husk.html'
@@ -223,7 +280,8 @@
     {
       date: '2026-07-31',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'market-trade-business',
+      tag: 'Trade & Classification',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk HS Code 1211.90.32 — Classification Guide for Importers',
       url: '/blogs/psyllium/psyllium-husk-hs-code-guide.html'
@@ -231,7 +289,8 @@
     {
       date: '2026-07-06',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'quality-spec',
+      tag: 'Quality & Compliance',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk CoA Checklist: 10 Things to Verify Before Your Shipment Leaves India',
       url: '/blogs/psyllium/psyllium-husk-coa-checklist.html'
@@ -239,7 +298,8 @@
     {
       date: '2026-06-28',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'quality-spec',
+      tag: 'Quality & Compliance',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk: Food Grade vs Pharma Grade — What Importers Need to Know',
       url: '/blogs/psyllium/psyllium-food-grade-vs-pharma-grade.html'
@@ -247,7 +307,8 @@
     {
       date: '2026-06-28',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'quality-spec',
+      tag: 'Quality & Compliance',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Quality Parameters Explained: Complete Importer Guide',
       url: '/blogs/psyllium/psyllium-husk-quality-parameters.html'
@@ -255,7 +316,8 @@
     {
       date: '2026-06-28',
       category: 'psyllium',
-      tag: 'Psyllium',
+      cluster: 'sourcing-supply',
+      tag: 'Sourcing',
       tagClass: 'tag-psyllium',
       title: 'Psyllium Husk Suppliers in India — Bulk Isabgol Export Guide',
       url: '/blogs/psyllium/psyllium-husk-suppliers-in-india.html'
@@ -372,28 +434,70 @@
   }
 
   /* ── BLOG INDEX PAGE (blogs/index.html) ───────────────────────────────── */
-  // Finds every .blog-cards-grid[data-category] container, filters the post
-  // list to that category, sorts newest-first, and renders the cards.
+  // Finds every [data-category] container (flat grid or clustered wrapper),
+  // filters the post list to that category, sorts newest-first, and renders.
+
+  function cardHtml(p) {
+    return (
+      '<article class="blog-card fade-in-up">\n' +
+      '  <span class="blog-card-tag ' + esc(p.tagClass) + '">' + esc(p.tag) + '</span>\n' +
+      '  <h3 class="blog-card-title">' + esc(p.title) + '</h3>\n' +
+      '  <a href="' + esc(p.url) + '" class="blog-card-link">Read More →</a>\n' +
+      '</article>'
+    );
+  }
+
+  function renderFlat(container, posts) {
+    container.innerHTML = posts.sort(byDateDesc).map(cardHtml).join('\n');
+  }
+
+  function renderClustered(container, posts) {
+    var html = Object.keys(PSYLLIUM_CLUSTERS).map(function (key) {
+      var meta = PSYLLIUM_CLUSTERS[key];
+      var inCluster = posts
+        .filter(function (p) { return p.cluster === key; })
+        .sort(byDateDesc);
+      if (!inCluster.length) return '';
+
+      return (
+        '<div class="blog-subcluster">\n' +
+        '  <h3 class="blog-subcluster-title">' + esc(meta.title) + '</h3>\n' +
+        '  <p class="blog-subcluster-blurb">' + esc(meta.blurb) + '</p>\n' +
+        '  <div class="blog-cards-grid">\n' +
+             inCluster.map(cardHtml).join('\n') + '\n' +
+        '  </div>\n' +
+        '</div>'
+      );
+    }).join('\n');
+
+    // Any post missing a cluster key (e.g. a new post added without one)
+    // still needs to show up somewhere rather than silently vanishing.
+    var uncategorized = posts.filter(function (p) {
+      return !p.cluster || !PSYLLIUM_CLUSTERS[p.cluster];
+    });
+    if (uncategorized.length) {
+      html += '\n<div class="blog-subcluster">\n' +
+        '  <div class="blog-cards-grid">\n' +
+        uncategorized.sort(byDateDesc).map(cardHtml).join('\n') + '\n' +
+        '  </div>\n</div>';
+    }
+
+    container.innerHTML = html;
+  }
 
   function renderBlogIndex() {
-    var grids = document.querySelectorAll('.blog-cards-grid[data-category]');
-    if (!grids.length) return;
+    var containers = document.querySelectorAll('[data-category]');
+    if (!containers.length) return;
 
-    grids.forEach(function (grid) {
-      var cat   = grid.getAttribute('data-category');
-      var posts = RPM_BLOG_POSTS
-        .filter(function (p) { return p.category === cat; })
-        .sort(byDateDesc);
+    containers.forEach(function (container) {
+      var cat   = container.getAttribute('data-category');
+      var posts = RPM_BLOG_POSTS.filter(function (p) { return p.category === cat; });
 
-      grid.innerHTML = posts.map(function (p) {
-        return (
-          '<article class="blog-card fade-in-up">\n' +
-          '  <span class="blog-card-tag ' + esc(p.tagClass) + '">' + esc(p.tag) + '</span>\n' +
-          '  <h3 class="blog-card-title">' + esc(p.title) + '</h3>\n' +
-          '  <a href="' + esc(p.url) + '" class="blog-card-link">Read More →</a>\n' +
-          '</article>'
-        );
-      }).join('\n');
+      if (container.getAttribute('data-clustered') === 'true') {
+        renderClustered(container, posts);
+      } else {
+        renderFlat(container, posts);
+      }
     });
   }
 
