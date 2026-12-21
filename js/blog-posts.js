@@ -476,6 +476,17 @@
     return 0;
   }
 
+  // script.js's scroll-reveal IntersectionObserver only looks at .fade-in-up
+  // elements that already exist at the moment IT runs (once, on page load).
+  // Every card here is injected afterwards - by this deferred script on first
+  // render, and later still by search - so without this, .fade-in-up's
+  // opacity:0 default never gets lifted and the cards stay invisible forever.
+  // Call this right after setting innerHTML on anything containing cards.
+  function revealImmediately(root) {
+    var els = root.querySelectorAll('.fade-in-up');
+    for (var i = 0; i < els.length; i++) els[i].classList.add('animated');
+  }
+
   /* ── BLOG INDEX PAGE (blogs/index.html) ───────────────────────────────── */
   // Finds every [data-category] container (flat grid or clustered wrapper),
   // filters the post list to that category, sorts newest-first, and renders.
@@ -492,6 +503,7 @@
 
   function renderFlat(container, posts) {
     container.innerHTML = posts.sort(byDateDesc).map(cardHtml).join('\n');
+    revealImmediately(container);
   }
 
   function renderClustered(container, posts) {
@@ -526,6 +538,7 @@
     }
 
     container.innerHTML = html;
+    revealImmediately(container);
   }
 
   function renderBlogIndex() {
@@ -591,6 +604,7 @@
       }
       if (emptyMsg) emptyMsg.style.display = 'none';
       resultsGrid.innerHTML = matches.map(cardHtml).join('\n');
+      revealImmediately(resultsGrid);
     }
 
     input.addEventListener('input', function () { runSearch(input.value); });
@@ -623,6 +637,7 @@
         '</article>'
       );
     }).join('\n');
+    revealImmediately(grid);
   }
 
   /* ── INIT ─────────────────────────────────────────────────────────────── */
