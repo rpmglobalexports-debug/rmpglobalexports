@@ -4,6 +4,15 @@
  * Single source of truth for all blog posts on rpmglobalexports.com.
  * Both blogs/index.html and the homepage read from this file.
  *
+ * CACHING: GitHub Pages serves this file with a 10-minute browser cache
+ * (max-age=600). Adding a post doesn't need a cache-bust - anyone loading
+ * the page fresh gets the new file anyway. But a LOGIC change (editing a
+ * render/search function below) can silently sit in visitors' browser
+ * caches for up to 10 minutes after deploy. If you change the code, not
+ * just the data, bump the ?v= number on the <script src="/js/blog-posts.js?v=2">
+ * tag in both index.html and blogs/index.html so it deploys immediately
+ * instead of waiting out the cache.
+ *
  * TO ADD A NEW POST:
  *   1. Add one object to RPM_BLOG_POSTS below (array order doesn't matter —
  *      everything is sorted by date at render time).
