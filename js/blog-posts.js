@@ -501,6 +501,66 @@
     });
   }
 
+  /* ── BLOG SEARCH (blogs/index.html) ───────────────────────────────────── */
+  // Client-side search across every post, regardless of category. Matches
+  // require every non-stopword in the query to appear somewhere in the
+  // post's title, tag, or category — so "psyllium brand" finds both brand
+  // posts, and "canada import" finds the Canada import guide. Quick-search
+  // chips just populate the box with a tuned query and run the same search.
+
+  var SEARCH_STOPWORDS = ['a', 'an', 'the', 'to', 'in', 'for', 'of', 'and', '&', 'is', 'are', 'how', 'what', 'from', 'vs'];
+
+  function setupBlogSearch() {
+    var input       = document.getElementById('blog-search-input');
+    var resultsWrap = document.getElementById('blog-search-results');
+    var resultsGrid = document.getElementById('blog-search-grid');
+    var emptyMsg    = document.getElementById('blog-search-empty');
+    var defaultWrap = document.getElementById('blog-default-categories');
+    var chips       = document.querySelectorAll('.blog-search-chip');
+    if (!input || !resultsWrap || !resultsGrid || !defaultWrap) return;
+
+    function runSearch(query) {
+      query = (query || '').trim().toLowerCase();
+
+      if (!query) {
+        resultsWrap.hidden = true;
+        defaultWrap.hidden = false;
+        return;
+      }
+
+      var words = query.split(/\s+/).filter(function (w) {
+        return w && SEARCH_STOPWORDS.indexOf(w) === -1;
+      });
+      if (!words.length) words = [query];
+
+      var matches = RPM_BLOG_POSTS.filter(function (p) {
+        var haystack = (p.title + ' ' + p.tag + ' ' + p.category).toLowerCase();
+        return words.every(function (w) { return haystack.indexOf(w) !== -1; });
+      }).sort(byDateDesc);
+
+      defaultWrap.hidden = true;
+      resultsWrap.hidden = false;
+
+      if (!matches.length) {
+        resultsGrid.innerHTML = '';
+        if (emptyMsg) emptyMsg.style.display = 'block';
+        return;
+      }
+      if (emptyMsg) emptyMsg.style.display = 'none';
+      resultsGrid.innerHTML = matches.map(cardHtml).join('\n');
+    }
+
+    input.addEventListener('input', function () { runSearch(input.value); });
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        input.value = chip.textContent;
+        runSearch(chip.getAttribute('data-query') || chip.textContent);
+        input.focus();
+      });
+    });
+  }
+
   /* ── HOMEPAGE PREVIEW (index.html) ───────────────────────────────────── */
   // Sorts all posts newest-first, takes the top 3, renders blog-preview-card
   // markup into #blog-preview-grid.
@@ -531,6 +591,7 @@
   function init() {
     renderBlogIndex();
     renderBlogPreview();
+    setupBlogSearch();
   }
 
   if (document.readyState === 'loading') {

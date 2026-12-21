@@ -1698,6 +1698,52 @@ body.light-page .certs-section { padding-top: 7.5rem; }
 /* ============================================================
    BLOG INDEX PAGE
    ============================================================ */
+.blog-search-wrap { margin: 2.5rem auto 0; max-width: 560px; }
+.blog-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.85rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.blog-search-icon { color: var(--text-muted); flex-shrink: 0; }
+.blog-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text);
+  width: 100%;
+}
+.blog-search-box input::placeholder { color: #9a9a9a; }
+.blog-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+.blog-search-chip {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 100px;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.blog-search-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--white);
+}
 .blog-section { padding: 5rem 0; background: transparent; }
 .blog-category { margin-bottom: 4rem; }
 .blog-category-title {
